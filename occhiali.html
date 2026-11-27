@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Federica Cancello Studio — Occhiali</title>
+  <link rel="stylesheet" href="css/bootstrap-grid.css">
+  <link rel="stylesheet" href="css/studio.css?v=5">
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div class="fc-header-fascia" id="fascia-header">
+    <header class="fc-header fc-contenitore">
+        <a href="#" class="fc-logo" id="logo-dock">Federica Cancello <span>Studio</span></a>
+        <ul class="fc-nav" id="nav-dock">
+            <li><a href="#collezione">Collezione</a></li>
+            <li><a href="#contatti">Contatti</a></li>
+        </ul>
+        <a href="#collezione" class="fc-pillola fc-pillola-scura">Prova gli occhiali<span class="fc-pillola-freccia">→</span></a>
+    </header>
+    </div>
+
+    <section id="intro" class="fc-intro">
+        <div id="intro-nome" class="intro-nome">Federica Cancello</div>
+        <div id="intro-3d" class="intro-3d"></div>
+        <p id="intro-vista-nome" class="intro-didascalia">Davanti</p>
+        <a href="#collezione" class="fc-pillola intro-cta" id="intro-cta">Scopri la collezione<span class="fc-pillola-freccia">→</span></a>
+    </section>
+
+    <section id="collezione" class="fc-sezione-collezione">
+    <div class="fc-contenitore">
+        <div class="fc-reveal">
+        <span class="sovratitolo">La collezione</span>
+        <h2>Scegli il tuo paio</h2>
+        <p>Un modello per studente: personalizza il colore della montatura e delle lenti.</p>
+        </div>
+
+        <div class="selettore-occhiali fc-reveal" style="display:none;">
+                    <button type="button" class="btn-freccia" id="occhiali-precedente" aria-label="Modello precedente">‹</button>
+                    <select class="select-occhiali" id="selettore-occhiali"></select>
+                    <button type="button" class="btn-freccia" id="occhiali-successivo" aria-label="Modello successivo">›</button>
+        </div>
+
+        <div class="fc-galleria fc-reveal" id="galleria-occhiali"></div>
+
+        <div class="fc-griglia-visore fc-reveal row">
+            <div class="col-lg-8 col-12">
+                <div id="visore-occhiali" class="visore">
+                    <p class="visore-segnaposto">qui andrà il contenitore 3d</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-12">
+                <div class="pannello">
+                    <p class="sovratitolo">Modello selezionato</p>
+                    <h3 class="font-3" id="occhiali-nome-valore">—</h3>
+                    <p class="descrizione">Scegli il colore della montatura e delle lenti.</p>
+
+                    <div id="opzioni-colore">
+                    <div class="opzione">
+                        <h3 class="opzione-titolo">Montatura <span class="opzione-valore" id="colore-montatura-valore">Originale</span></h3>
+                        <div class="campioni campioni-occhiali" data-parte="montatura">
+                            <button class="campione" data-color="#F6C6CF" data-nome="Rosa Pastello" style="background-color: #F6C6CF;"></button>
+                            <button class="campione" data-color="#CDC6EF" data-nome="Lavanda" style="background-color: #CDC6EF;"></button>
+                            <button class="campione" data-color="#B8ECD7" data-nome="Menta" style="background-color: #B8ECD7;"></button>
+                            <button class="campione" data-color="#BEE3F5" data-nome="Celeste" style="background-color: #BEE3F5;"></button>
+                            <button class="campione" data-color="#F7D7B3" data-nome="Pesca" style="background-color: #F7D7B3;"></button>
+                        </div>
+                    </div>
+
+                    <div class="opzione">
+                        <h3 class="opzione-titolo">Lenti <span class="opzione-valore" id="colore-lente-valore">Originale</span></h3>
+                        <div class="campioni campioni-occhiali" data-parte="lente">
+                            <button class="campione" data-color="#F6C6CF" data-nome="Rosa Pastello" style="background-color: #F6C6CF;"></button>
+                            <button class="campione" data-color="#CDC6EF" data-nome="Lavanda" style="background-color: #CDC6EF;"></button>
+                            <button class="campione" data-color="#B8ECD7" data-nome="Menta" style="background-color: #B8ECD7;"></button>
+                            <button class="campione" data-color="#BEE3F5" data-nome="Celeste" style="background-color: #BEE3F5;"></button>
+                            <button class="campione" data-color="#F7D7B3" data-nome="Pesca" style="background-color: #F7D7B3;"></button>
+                        </div>
+                    </div>
+
+                    <div class="opzione">
+                        <h3 class="opzione-titolo">Finitura montatura <span class="opzione-valore" id="finitura-occhiali-valore">Lucido</span></h3>
+                        <div class="finiture" id="finiture-occhiali">
+                            <button class="finitura selected" data-finitura="lucido">Lucido</button>
+                            <button class="finitura" data-finitura="opaco">Opaco</button>
+                        </div>
+                    </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="fc-griglia-visore fc-reveal row" style="margin-top:28px;">
+            <div id="visore-spaccato" class="visore col-lg-8 col-12" style="min-height:360px;"></div>
+            <div class="pannello col-lg-4 col-12">
+                <p class="sovratitolo">Spaccato</p>
+                <h3>Ogni componente, a parte</h3>
+                <p class="descrizione">Trascina con il mouse per ruotare liberamente: lenti, montatura, stanghette e cerniere si separano e mostrano il proprio nome.</p>
+            </div>
+        </div>
+
+        <div class="fc-griglia-visore fc-reveal row" style="margin-top:28px;">
+            <div id="visore-vedute" class="visore col-lg-8 col-12" style="min-height:360px;"></div>
+            <div class="pannello col-lg-4 col-12">
+                <div class="opzione" style="border-top:none; padding-top:0;">
+                    <h3 class="opzione-titolo">Vedute</h3>
+                    <div class="finiture" id="viste-occhiali">
+                        <button class="finitura selected" data-vista="davanti">Davanti</button>
+                        <button class="finitura" data-vista="latoDx">Lato dx</button>
+                        <button class="finitura" data-vista="retro">Retro</button>
+                        <button class="finitura" data-vista="latoSx">Lato sx</button>
+                    </div>
+                </div>
+                <div class="opzione">
+                    <h3 class="opzione-titolo">Componenti</h3>
+                    <div class="finiture" id="componenti-occhiali">
+                        <button class="finitura selected" data-componente="tutto">Tutto</button>
+                        <button class="finitura" data-componente="montatura">Montatura</button>
+                        <button class="finitura" data-componente="lente">Lenti</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <section id="prova-tu" class="fc-sezione-collezione fc-reveal">
+    <div class="fc-contenitore">
+        <span class="sovratitolo">Provali tu</span>
+        <h2>Guarda come ti stanno</h2>
+        <p>Attiva la fotocamera e prova dal vivo il modello scelto sopra.</p>
+        <div class="fc-griglia-visore row">
+            <div id="visore-prova" class="visore col-lg-8 col-12">
+                <p class="visore-segnaposto">Attiva la fotocamera per iniziare</p>
+                <div id="badge-persone" style="display:none;"></div>
+                <video id="video-fotocamera" autoplay playsinline muted></video>
+                <img id="foto-anteprima" class="foto-anteprima-riquadro" alt="Foto con gli occhiali scelti">
+                <div class="condividi-riquadro" id="condividi-riquadro">
+                    <button type="button" class="icona-condividi icona-whatsapp" id="condividi-whatsapp">WhatsApp</button>
+                    <button type="button" class="icona-condividi icona-instagram" id="condividi-instagram">Instagram</button>
+                    <button type="button" class="icona-condividi icona-telegram" id="condividi-telegram">Telegram</button>
+                    <button type="button" class="icona-condividi icona-altro" id="condividi-altro" aria-label="Altre app">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="12" r="2" fill="currentColor"/><circle cx="18" cy="6" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/><path d="M7.7 11l8.6-4M7.7 13l8.6 4" stroke="currentColor" stroke-width="1.4"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="pannello col-lg-4 col-12">
+                <p class="sovratitolo">Fotocamera</p>
+                <h3>Provali in diretta</h3>
+                <p class="descrizione">Gli occhiali si adattano da soli al tuo viso.</p>
+                <button type="button" class="btn-secondario" id="btn-toggle-fotocamera">Prova con la fotocamera</button>
+                <p class="nota" id="fotocamera-errore" style="display:none;"></p>
+                <div class="opzione" id="controlli-overlay" style="display:none;">
+                    <h3 class="opzione-titolo">Dimensione occhiali <span class="opzione-valore" id="overlay-scala-valore">100%</span></h3>
+                    <input type="range" class="misura-slider" id="overlay-scala-slider" min="40" max="220" step="1" value="100">
+                    <h3 class="opzione-titolo" style="margin-top:18px;">Altezza occhiali <span class="opzione-valore" id="overlay-altezza-valore">0</span></h3>
+                    <input type="range" class="misura-slider" id="overlay-altezza-slider" min="-60" max="60" step="1" value="0">
+                    <div class="misura-etichette"><span>Più in alto</span><span>Più in basso</span></div>
+                </div>
+                <button type="button" class="btn-principale" id="btn-scatta" style="display:none;">Scatta foto</button>
+            </div>
+        </div>
+    </div>
+    </section>
+    <!-- ===== fine riga occhiali 3D ===== -->
+
+    <footer id="contatti" class="fc-footer">
+        <p style="font-size:12px; opacity:.8;">Federica Cancello — federicacancello06@gmail.com</p>
+        <p style="font-size:12px; opacity:.6; margin-top:4px;">Progetto del corso Web, UNIRSM Design</p>
+    </footer>
+
+    <script type="importmap">
+    {
+    "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+    }
+    </script>
+
+    <!-- ===== ATTO 1 — intro: il modello ruota, si ferma su 4 prospettive, poi "si chiude" ===== -->
+    <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+        const contenitoreIntro = document.getElementById('intro-3d');
+        const scenaIntro = new THREE.Scene();
+        const cameraIntro = new THREE.PerspectiveCamera(42, contenitoreIntro.clientWidth / contenitoreIntro.clientHeight, 0.01, 100);
+        const rendererIntro = new THREE.WebGLRenderer({ antialias: true });
+        rendererIntro.setPixelRatio(window.devicePixelRatio);
+        rendererIntro.setSize(contenitoreIntro.clientWidth, contenitoreIntro.clientHeight);
+        contenitoreIntro.appendChild(rendererIntro.domElement);
+
+        const pmremIntro = new THREE.PMREMGenerator(rendererIntro);
+        scenaIntro.environment = pmremIntro.fromScene(new RoomEnvironment(), 0.04).texture;
+        scenaIntro.add(new THREE.AmbientLight(0xffffff, 0.7));
+        const luceIntro = new THREE.DirectionalLight(0xffffff, 2.2);
+        luceIntro.position.set(2, 3, 3);
+        scenaIntro.add(luceIntro);
+
+        const gruppoIntro = new THREE.Group();
+        scenaIntro.add(gruppoIntro);
+
+        function aspetta(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+        function anima(durataMs, callback) {
+            return new Promise(function (risolvi) {
+                const inizio = performance.now();
+                function passo(ora) {
+                    const t = Math.min((ora - inizio) / durataMs, 1);
+                    callback(1 - Math.pow(1 - t, 3));
+                    if (t < 1) { requestAnimationFrame(passo); } else { risolvi(); }
+                }
+                requestAnimationFrame(passo);
+            });
+        }
+
+        let pivotAstaSx = null;
+        let pivotAstaDx = null;
+
+        new GLTFLoader().load('camilasaraviaruizcorretto.glb', function (gltf) {
+            const modello = gltf.scene;
+            gruppoIntro.add(modello);
+
+            const box = new THREE.Box3().setFromObject(modello);
+            const centro = box.getCenter(new THREE.Vector3());
+            const dimensione = box.getSize(new THREE.Vector3()).length();
+            modello.position.sub(centro);
+
+            // individua le stanghette e le cerniere (nomi specifici di questo modello), per poterle
+            // far ruotare intorno al loro punto di snodo nell'animazione di chiusura finale
+            let astaSx = null, astaDx = null, cernieraSxLocale = null, cernieraDxLocale = null;
+            modello.traverse(function (figlio) {
+                if (!figlio.isMesh) { return; }
+                const nome = (figlio.name || '').toLowerCase();
+                if (nome.indexOf('asta_sinistra') !== -1) { astaSx = figlio; }
+                else if (nome.indexOf('asta_destra') !== -1) { astaDx = figlio; }
+                else if (nome.indexOf('cerniera_sinistra') !== -1) {
+                    figlio.geometry.computeBoundingBox();
+                    cernieraSxLocale = figlio.geometry.boundingBox.getCenter(new THREE.Vector3());
+                } else if (nome.indexOf('cerniera_destra') !== -1) {
+                    figlio.geometry.computeBoundingBox();
+                    cernieraDxLocale = figlio.geometry.boundingBox.getCenter(new THREE.Vector3());
+                }
+            });
+            if (astaSx && cernieraSxLocale) {
+                pivotAstaSx = new THREE.Group();
+                pivotAstaSx.position.copy(cernieraSxLocale);
+                modello.add(pivotAstaSx);
+                pivotAstaSx.attach(astaSx);
+            }
+            if (astaDx && cernieraDxLocale) {
+                pivotAstaDx = new THREE.Group();
+                pivotAstaDx.position.copy(cernieraDxLocale);
+                modello.add(pivotAstaDx);
+                pivotAstaDx.attach(astaDx);
+            }
+
+            cameraIntro.position.set(0, 0.02, dimensione * 1.55);
+            cameraIntro.near = dimensione / 100;
+            cameraIntro.far = dimensione * 100;
+            cameraIntro.lookAt(0, 0, 0);
+            cameraIntro.updateProjectionMatrix();
+
+            sequenzaIntro();
+        });
+
+        // la coreografia: nome in dissolvenza, poi un giro con una pausa su ognuna delle 4 prospettive,
+        // infine le stanghette si chiudono verso l'interno
+        async function sequenzaIntro() {
+            const nomeEl = document.getElementById('intro-nome');
+            const didascaliaEl = document.getElementById('intro-vista-nome');
+            const ctaEl = document.getElementById('intro-cta');
+            const viste = [
+                { nome: 'Davanti', angolo: 0 },
+                { nome: 'Lato destro', angolo: -Math.PI / 2 },
+                { nome: 'Retro', angolo: Math.PI },
+                { nome: 'Lato sinistro', angolo: -Math.PI * 1.5 }
+            ];
+
+            await aspetta(1400);
+            nomeEl.classList.add('nascosta');
+            await aspetta(500);
+
+            let angoloAttuale = 0;
+            for (let i = 0; i < viste.length; i++) {
+                didascaliaEl.textContent = viste[i].nome;
+                const da = angoloAttuale;
+                const a = viste[i].angolo;
+                await anima(800, function (t) { gruppoIntro.rotation.y = da + (a - da) * t; });
+                angoloAttuale = a;
+                await aspetta(1400);
+            }
+
+            didascaliaEl.style.opacity = '0';
+            if (pivotAstaSx && pivotAstaDx) {
+                await anima(1100, function (t) {
+                    pivotAstaSx.rotation.y = t * 1.3;
+                    pivotAstaDx.rotation.y = -t * 1.3;
+                });
+            }
+            await aspetta(300);
+            ctaEl.classList.add('visibile');
+        }
+
+        function animaIntro() {
+            requestAnimationFrame(animaIntro);
+            rendererIntro.render(scenaIntro, cameraIntro);
+        }
+        animaIntro();
+
+        window.addEventListener('resize', function () {
+            cameraIntro.aspect = contenitoreIntro.clientWidth / contenitoreIntro.clientHeight;
+            cameraIntro.updateProjectionMatrix();
+            rendererIntro.setSize(contenitoreIntro.clientWidth, contenitoreIntro.clientHeight);
+        });
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+        import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+        const visore = document.getElementById('visore-occhiali');
+        const segnaposto = visore.querySelector('.visore-segnaposto');
+        if (segnaposto) {
+            segnaposto.remove();
+        }
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xffffff);
+
+        const camera = new THREE.PerspectiveCamera(45, visore.clientWidth / visore.clientHeight, 0.01, 100);
+        camera.position.set(0.3, 0.15, 0.3);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(visore.clientWidth, visore.clientHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        // un id per poterlo nascondere quando si passa alla prova con la fotocamera
+        renderer.domElement.id = 'canvas-occhiali-3d';
+        visore.appendChild(renderer.domElement);
+
+        // ambiente generato: dà alle lenti e alla montatura qualcosa da riflettere
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        // rotazione automatica lenta e continua, come un prodotto in vetrina; si interrompe
+        // mentre l'utente gira il modello col mouse e riparte quando lo lascia andare
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 3;
+
+        const luceAmbientale = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(luceAmbientale);
+
+        // luce esterna (come il sole che entra da una finestra): la riposizioniamo rispetto
+        // all'ingombro di ogni modello, così resta "inquadrata" bene anche se il modello è molto più
+        // grande o più piccolo di un altro
+        const luceDirezionale = new THREE.DirectionalLight(0xffffff, 2);
+        luceDirezionale.position.set(2, 3, 2);
+        scene.add(luceDirezionale);
+
+        // luce di schiarita dal lato opposto, per far leggere meglio montatura e lenti
+        const luceRiempimento = new THREE.DirectionalLight(0xffffff, 0.8);
+        luceRiempimento.position.set(-2, 1, -1.5);
+        scene.add(luceRiempimento);
+
+        // la collezione: un modello .glb per studente. I file che in cartella erano doppioni
+        // (stesso contenuto, nomi diversi) sono stati spostati in _duplicati_non_usati e non sono qui.
+        const collezioneOcchiali = [
+            { file: 'camilasaraviaruizcorretto.glb', nome: 'Federica Cancello' }
+        ];
+
+        // ogni studente ha nominato parti e materiali in modo diverso (lente/lenti/Vetro/LENTI, montatura/Montatura/plastica...),
+        // e alcuni file non hanno proprio un nome su mesh o materiale. Per rendere i colori interattivi su tutta la collezione
+        // classifichiamo ogni pezzo con due indizi, invece di cercare un nome esatto:
+        // 1) il nome di mesh/materiale, se contiene una parola tipica di lenti o di montatura
+        // 2) altrimenti le proprietà del materiale: trasparente/trasmissivo = lente, il resto = montatura
+        const REGEX_NASCONDI = /testa|head|curve|silhouette|intersezion|quote|tavol|nascost|riferiment|construction|helper|guida/i;
+        const REGEX_LENTE = /lent|lens|vetro|glass/i;
+
+        function classificaParte(figlio) {
+            const materiale = figlio.material;
+            const nome = ((figlio.name || '') + ' ' + ((materiale && materiale.name) || ''));
+            if (REGEX_NASCONDI.test(nome)) {
+                return 'nascondi';
+            }
+            if (REGEX_LENTE.test(nome)) {
+                return 'lente';
+            }
+            if (materiale && ((materiale.transmission && materiale.transmission > 0) || (materiale.transparent && materiale.opacity < 0.9))) {
+                return 'lente';
+            }
+            return 'montatura';
+        }
+
+        // finitura della montatura: come per la lampada, ma senza l'opzione vetro
+        // (le lenti restano sempre trasmissive/vetrose, qui si tocca solo la montatura)
+        const FINITURE_OCCHIALI = {
+            lucido: { roughness: 0.2, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08 },
+            opaco: { roughness: 1, metalness: 0, clearcoat: 0, clearcoatRoughness: 0 }
+        };
+
+        const loader = new GLTFLoader();
+        let modelloOcchiali = null;
+        let misuraOcchiali = 1;
+        let finituraOcchiali = 'lucido';
+        let montaturaMeshes = [];
+        let lenteMeshes = [];
+        let coloreMontaturaScelto = null;
+        let coloreLenteScelto = null;
+        // una scena/modello 3D separata per ogni viso rilevato dalla fotocamera (array di "istanze";
+        // vedi più sotto, nella sezione della fotocamera, per come vengono create)
+        let istanzeOverlay = [];
+
+        // libera le geometrie del modello precedente prima di caricarne un altro
+        function rimuoviModelloOcchiali() {
+            if (!modelloOcchiali) {
+                return;
+            }
+            scene.remove(modelloOcchiali);
+            modelloOcchiali.traverse(function (figlio) {
+                if (figlio.isMesh) {
+                    figlio.geometry.dispose();
+                }
+            });
+            modelloOcchiali = null;
+        }
+
+        // applica ai pezzi di montatura la finitura scelta (non tocca le lenti), sia nel visualizzatore
+        // principale sia nell'anteprima usata per la prova con la fotocamera
+        function applicaFinituraMontatura() {
+            let tutte = montaturaMeshes.slice().concat(montaturaVedute);
+            istanzeOverlay.forEach(function (istanza) { tutte = tutte.concat(istanza.montaturaMeshes); });
+            tutte.forEach(function (figlio) {
+                Object.assign(figlio.material, FINITURE_OCCHIALI[finituraOcchiali]);
+            });
+        }
+
+        // riporta il pannello colori allo stato "Originale": nessun campione selezionato,
+        // il modello appena caricato mostra i suoi colori reali, non quelli dei bottoni
+        function resettaColoriOcchiali() {
+            coloreMontaturaScelto = null;
+            coloreLenteScelto = null;
+            document.querySelectorAll('.campioni-occhiali .campione').forEach(function (b) {
+                b.classList.remove('selected');
+            });
+            const spanMontatura = document.getElementById('colore-montatura-valore');
+            const spanLente = document.getElementById('colore-lente-valore');
+            if (spanMontatura) {
+                spanMontatura.textContent = 'Originale';
+            }
+            if (spanLente) {
+                spanLente.textContent = 'Originale';
+            }
+        }
+
+        // carica un modello della collezione nel visore: parte sempre dai suoi colori reali
+        function caricaOcchiali(file) {
+            loader.load(encodeURIComponent(file), function (gltf) {
+                rimuoviModelloOcchiali();
+                const modello = gltf.scene;
+
+                const daRimuovere = [];
+                montaturaMeshes = [];
+                lenteMeshes = [];
+                modello.traverse(function (figlio) {
+                    if (!figlio.isMesh) {
+                        return;
+                    }
+                    const categoria = classificaParte(figlio);
+                    if (categoria === 'nascondi') {
+                        daRimuovere.push(figlio);
+                    } else if (categoria === 'lente') {
+                        lenteMeshes.push(figlio);
+                    } else {
+                        montaturaMeshes.push(figlio);
+                    }
+                });
+                daRimuovere.forEach(function (figlio) {
+                    figlio.parent.remove(figlio);
+                });
+
+                scene.add(modello);
+                modelloOcchiali = modello;
+                modello.scale.setScalar(misuraOcchiali);
+                applicaFinituraMontatura();
+
+                const box = new THREE.Box3().setFromObject(modello);
+                const centro = box.getCenter(new THREE.Vector3());
+                const dimensione = box.getSize(new THREE.Vector3()).length();
+
+                controls.target.copy(centro);
+                camera.position.copy(centro).addScaledVector(new THREE.Vector3(1, 0.5, 1.2).normalize(), dimensione * 1.5);
+                camera.near = dimensione / 100;
+                camera.far = dimensione * 100;
+                camera.updateProjectionMatrix();
+                controls.update();
+
+                luceDirezionale.position.copy(centro).add(new THREE.Vector3(dimensione * 0.8, dimensione * 1.0, dimensione * 0.8));
+                luceRiempimento.position.copy(centro).add(new THREE.Vector3(-dimensione * 0.8, dimensione * 0.3, -dimensione * 0.6));
+            });
+        }
+
+        // ===== riquadro "Vedute/Componenti": un visualizzatore 3D indipendente da quello principale,
+        // con le proprie viste e il proprio zoom su montatura/lenti =====
+        // ===== ATTO 2 — spaccato: i componenti si separano e mostrano il proprio nome, rotazione libera =====
+        const visoreSpaccato = document.getElementById('visore-spaccato');
+        visoreSpaccato.style.position = 'relative';
+        const sceneSpaccato = new THREE.Scene();
+        sceneSpaccato.background = new THREE.Color(0xffffff);
+        const cameraSpaccato = new THREE.PerspectiveCamera(45, visoreSpaccato.clientWidth / visoreSpaccato.clientHeight, 0.01, 100);
+        const rendererSpaccato = new THREE.WebGLRenderer({ antialias: true });
+        rendererSpaccato.setSize(visoreSpaccato.clientWidth, visoreSpaccato.clientHeight);
+        rendererSpaccato.setPixelRatio(window.devicePixelRatio);
+        visoreSpaccato.appendChild(rendererSpaccato.domElement);
+
+        const labelRendererSpaccato = new CSS2DRenderer();
+        labelRendererSpaccato.setSize(visoreSpaccato.clientWidth, visoreSpaccato.clientHeight);
+        labelRendererSpaccato.domElement.style.position = 'absolute';
+        labelRendererSpaccato.domElement.style.top = '0';
+        labelRendererSpaccato.domElement.style.left = '0';
+        labelRendererSpaccato.domElement.style.pointerEvents = 'none';
+        visoreSpaccato.appendChild(labelRendererSpaccato.domElement);
+
+        const pmremSpaccato = new THREE.PMREMGenerator(rendererSpaccato);
+        sceneSpaccato.environment = pmremSpaccato.fromScene(new RoomEnvironment(), 0.04).texture;
+        sceneSpaccato.add(new THREE.AmbientLight(0xffffff, 0.6));
+        const luceSpaccato = new THREE.DirectionalLight(0xffffff, 2);
+        luceSpaccato.position.set(2, 3, 2);
+        sceneSpaccato.add(luceSpaccato);
+
+        const controlsSpaccato = new OrbitControls(cameraSpaccato, rendererSpaccato.domElement);
+        controlsSpaccato.enableDamping = true;
+
+        const ETICHETTE_SPACCATO = {
+            lente: { testo: 'Lenti', fallback: new THREE.Vector3(0, 0, 1) },
+            bordo: { testo: 'Montatura', fallback: new THREE.Vector3(0, 0, -1) },
+            asta_sinistra: { testo: 'Stanghetta sinistra', fallback: new THREE.Vector3(-1, 0, 0) },
+            asta_destra: { testo: 'Stanghetta destra', fallback: new THREE.Vector3(1, 0, 0) },
+            cerniera_sinistra: { testo: 'Cerniera sinistra', fallback: new THREE.Vector3(-1, 0, 0) },
+            cerniera_destra: { testo: 'Cerniera destra', fallback: new THREE.Vector3(1, 0, 0) }
+        };
+
+        new GLTFLoader().load('camilasaraviaruizcorretto.glb', function (gltf) {
+            const modelloSpaccato = gltf.scene;
+            sceneSpaccato.add(modelloSpaccato);
+
+            const boxTotale = new THREE.Box3().setFromObject(modelloSpaccato);
+            const centroTotale = boxTotale.getCenter(new THREE.Vector3());
+            const dimensioneTotale = Math.max(boxTotale.getSize(new THREE.Vector3()).length(), 0.001);
+            modelloSpaccato.position.sub(centroTotale);
+
+            modelloSpaccato.traverse(function (figlio) {
+                if (!figlio.isMesh) {
+                    return;
+                }
+                const nome = (figlio.name || '').toLowerCase();
+                let chiave = null;
+                Object.keys(ETICHETTE_SPACCATO).forEach(function (k) { if (nome.indexOf(k) !== -1) { chiave = k; } });
+                if (!chiave) {
+                    return;
+                }
+                const info = ETICHETTE_SPACCATO[chiave];
+
+                figlio.geometry.computeBoundingBox();
+                const centroLocale = figlio.geometry.boundingBox.getCenter(new THREE.Vector3());
+                let direzione = centroLocale.clone();
+                if (direzione.length() < 0.01) {
+                    direzione = info.fallback.clone();
+                }
+                direzione.normalize();
+
+                const distanzaEsplosione = dimensioneTotale * 0.32;
+                const puntoEtichetta = centroLocale.clone().add(direzione.clone().multiplyScalar(dimensioneTotale * 0.08));
+                figlio.position.add(direzione.clone().multiplyScalar(distanzaEsplosione));
+
+                const div = document.createElement('div');
+                div.className = 'etichetta-spaccato';
+                div.textContent = info.testo;
+                const etichetta = new CSS2DObject(div);
+                etichetta.position.copy(puntoEtichetta);
+                figlio.add(etichetta);
+            });
+
+            cameraSpaccato.position.set(0, 0.08, dimensioneTotale * 2.3);
+            cameraSpaccato.near = dimensioneTotale / 100;
+            cameraSpaccato.far = dimensioneTotale * 100;
+            cameraSpaccato.updateProjectionMatrix();
+            controlsSpaccato.target.set(0, 0, 0);
+            controlsSpaccato.update();
+        });
+
+        function animaSpaccato() {
+            requestAnimationFrame(animaSpaccato);
+            controlsSpaccato.update();
+            rendererSpaccato.render(sceneSpaccato, cameraSpaccato);
+            labelRendererSpaccato.render(sceneSpaccato, cameraSpaccato);
+        }
+        animaSpaccato();
+
+        window.addEventListener('resize', function () {
+            cameraSpaccato.aspect = visoreSpaccato.clientWidth / visoreSpaccato.clientHeight;
+            cameraSpaccato.updateProjectionMatrix();
+            rendererSpaccato.setSize(visoreSpaccato.clientWidth, visoreSpaccato.clientHeight);
+            labelRendererSpaccato.setSize(visoreSpaccato.clientWidth, visoreSpaccato.clientHeight);
+        });
+
+        const visoreVedute = document.getElementById('visore-vedute');
+        const sceneVedute = new THREE.Scene();
+        sceneVedute.background = new THREE.Color(0xffffff);
+        const cameraVedute = new THREE.PerspectiveCamera(45, visoreVedute.clientWidth / visoreVedute.clientHeight, 0.01, 100);
+        const rendererVedute = new THREE.WebGLRenderer({ antialias: true });
+        rendererVedute.setSize(visoreVedute.clientWidth, visoreVedute.clientHeight);
+        rendererVedute.setPixelRatio(window.devicePixelRatio);
+        visoreVedute.appendChild(rendererVedute.domElement);
+        const pmremVedute = new THREE.PMREMGenerator(rendererVedute);
+        sceneVedute.environment = pmremVedute.fromScene(new RoomEnvironment(), 0.04).texture;
+        sceneVedute.add(new THREE.AmbientLight(0xffffff, 0.6));
+        const luceVedute = new THREE.DirectionalLight(0xffffff, 2);
+        luceVedute.position.set(2, 3, 2);
+        sceneVedute.add(luceVedute);
+
+        let modelloVedute = null;
+        let montaturaVedute = [];
+        let lenteVedute = [];
+
+        const VISTE_OCCHIALI = {
+            davanti: new THREE.Vector3(0, 0.08, 1).normalize(),
+            latoDx: new THREE.Vector3(1, 0.12, 0.05).normalize(),
+            retro: new THREE.Vector3(0, 0.08, -1).normalize(),
+            latoSx: new THREE.Vector3(-1, 0.12, 0.05).normalize()
+        };
+        let vistaOcchialiAttuale = 'davanti';
+        let componenteOcchialiAttuale = 'tutto';
+        let animazioneVeduteId = 0;
+
+        function calcolaInquadraturaVedute() {
+            let elenco = [modelloVedute];
+            if (componenteOcchialiAttuale === 'montatura' && montaturaVedute.length) {
+                elenco = montaturaVedute;
+            } else if (componenteOcchialiAttuale === 'lente' && lenteVedute.length) {
+                elenco = lenteVedute;
+            }
+            const box = new THREE.Box3();
+            elenco.forEach(function (figlio) { box.expandByObject(figlio); });
+            return { centro: box.getCenter(new THREE.Vector3()), dimensione: Math.max(box.getSize(new THREE.Vector3()).length(), 0.001) };
+        }
+
+        // inquadratura istantanea: usata solo al caricamento del modello o al cambio di componente,
+        // non quando si passa da una veduta all'altra (lì la transizione deve essere animata)
+        function inquadraVedute() {
+            if (!modelloVedute) {
+                return;
+            }
+            const { centro, dimensione } = calcolaInquadraturaVedute();
+            const direzione = VISTE_OCCHIALI[vistaOcchialiAttuale] || VISTE_OCCHIALI.davanti;
+            cameraVedute.position.copy(centro).addScaledVector(direzione, dimensione * 1.6);
+            cameraVedute.up.set(0, 1, 0);
+            cameraVedute.near = dimensione / 50;
+            cameraVedute.far = dimensione * 100;
+            cameraVedute.lookAt(centro);
+            cameraVedute.updateProjectionMatrix();
+        }
+
+        // transizione animata della camera verso una veduta. "intensita" tra 0 e 1 permette anche
+        // un'anticipazione parziale al passaggio del mouse, non solo il salto completo al click
+        function vaiAllaVista(nomeVista, intensita, durataMs) {
+            if (!modelloVedute) {
+                return;
+            }
+            const { centro, dimensione } = calcolaInquadraturaVedute();
+            const partenza = cameraVedute.position.clone();
+            const pienoArrivo = centro.clone().addScaledVector(VISTE_OCCHIALI[nomeVista] || VISTE_OCCHIALI.davanti, dimensione * 1.6);
+            const arrivo = partenza.clone().lerp(pienoArrivo, intensita);
+            const idAnimazione = ++animazioneVeduteId;
+            const inizio = performance.now();
+            function passo(ora) {
+                if (idAnimazione !== animazioneVeduteId) {
+                    return;
+                }
+                const t = Math.min((ora - inizio) / durataMs, 1);
+                const eased = 1 - Math.pow(1 - t, 3);
+                cameraVedute.position.lerpVectors(partenza, arrivo, eased);
+                cameraVedute.up.set(0, 1, 0);
+                cameraVedute.near = dimensione / 50;
+                cameraVedute.far = dimensione * 100;
+                cameraVedute.lookAt(centro);
+                cameraVedute.updateProjectionMatrix();
+                if (t < 1) {
+                    requestAnimationFrame(passo);
+                }
+            }
+            requestAnimationFrame(passo);
+        }
+
+        function caricaOcchialiVedute(file) {
+            loader.load(encodeURIComponent(file), function (gltf) {
+                if (modelloVedute) {
+                    sceneVedute.remove(modelloVedute);
+                    modelloVedute.traverse(function (figlio) { if (figlio.isMesh) { figlio.geometry.dispose(); } });
+                }
+                const modello = gltf.scene;
+                const daRimuovere = [];
+                montaturaVedute = [];
+                lenteVedute = [];
+                modello.traverse(function (figlio) {
+                    if (!figlio.isMesh) { return; }
+                    const categoria = classificaParte(figlio);
+                    if (categoria === 'nascondi') { daRimuovere.push(figlio); }
+                    else if (categoria === 'lente') { lenteVedute.push(figlio); }
+                    else { montaturaVedute.push(figlio); }
+                });
+                daRimuovere.forEach(function (figlio) { figlio.parent.remove(figlio); });
+
+                montaturaVedute.forEach(function (figlio) { Object.assign(figlio.material, FINITURE_OCCHIALI[finituraOcchiali]); });
+                if (coloreMontaturaScelto) { montaturaVedute.forEach(function (figlio) { figlio.material.color.set(coloreMontaturaScelto); }); }
+                if (coloreLenteScelto) { lenteVedute.forEach(function (figlio) { figlio.material.color.set(coloreLenteScelto); }); }
+
+                sceneVedute.add(modello);
+                modelloVedute = modello;
+                inquadraVedute();
+            });
+        }
+
+        document.querySelectorAll('#viste-occhiali .finitura').forEach(function (bottone) {
+            bottone.addEventListener('click', function () {
+                document.querySelectorAll('#viste-occhiali .finitura').forEach(function (b) { b.classList.remove('selected'); });
+                bottone.classList.add('selected');
+                vistaOcchialiAttuale = bottone.dataset.vista;
+                vaiAllaVista(vistaOcchialiAttuale, 1, 700);
+            });
+            // al passaggio del mouse la camera anticipa parzialmente la veduta, senza "scattare":
+            // se poi non si clicca, torna a quella effettivamente selezionata
+            bottone.addEventListener('mouseenter', function () {
+                vaiAllaVista(bottone.dataset.vista, 0.4, 380);
+            });
+            bottone.addEventListener('mouseleave', function () {
+                vaiAllaVista(vistaOcchialiAttuale, 1, 380);
+            });
+        });
+        document.querySelectorAll('#componenti-occhiali .finitura').forEach(function (bottone) {
+            bottone.addEventListener('click', function () {
+                document.querySelectorAll('#componenti-occhiali .finitura').forEach(function (b) { b.classList.remove('selected'); });
+                bottone.classList.add('selected');
+                componenteOcchialiAttuale = bottone.dataset.componente;
+                inquadraVedute();
+            });
+        });
+
+        function animateVedute() {
+            requestAnimationFrame(animateVedute);
+            rendererVedute.render(sceneVedute, cameraVedute);
+        }
+        animateVedute();
+
+        window.addEventListener('resize', function () {
+            cameraVedute.aspect = visoreVedute.clientWidth / visoreVedute.clientHeight;
+            cameraVedute.updateProjectionMatrix();
+            rendererVedute.setSize(visoreVedute.clientWidth, visoreVedute.clientHeight);
+        });
+
+        // sceglie un modello della collezione: azzera i colori (prima che il visualizzatore principale
+        // e le anteprime per la fotocamera partano a caricare, così nessuno parte con un colore "vecchio")
+        // e carica lo stesso file ovunque, incluse tutte le persone già inquadrate dalla fotocamera
+        let fileOcchialiAttuale = null;
+        function selezionaModelloOcchiali(file) {
+            fileOcchialiAttuale = file;
+            resettaColoriOcchiali();
+            caricaOcchiali(file);
+            caricaOcchialiVedute(file);
+            ricaricaTutteLeIstanze(file);
+        }
+
+        // selettore del modello: un menu a tendina con tutti i nomi, più due frecce per scorrerli in ordine
+        const nomeValoreSpan = document.getElementById('occhiali-nome-valore');
+        const selettoreOcchiali = document.getElementById('selettore-occhiali');
+        const btnOcchialiPrecedente = document.getElementById('occhiali-precedente');
+        const btnOcchialiSuccessivo = document.getElementById('occhiali-successivo');
+        let indiceOcchialiAttuale = 0;
+
+        const galleriaOcchiali = document.getElementById('galleria-occhiali');
+        const iconaGalleriaSvg = '<svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="13" r="9" stroke="currentColor" stroke-width="2"/><circle cx="36" cy="13" r="9" stroke="currentColor" stroke-width="2"/><path d="M21 11h6M3 11 0 7M45 11l3-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+        collezioneOcchiali.forEach(function (voce, indice) {
+            const opzione = document.createElement('option');
+            opzione.value = indice;
+            opzione.textContent = voce.nome;
+            selettoreOcchiali.appendChild(opzione);
+
+            const tessera = document.createElement('div');
+            tessera.className = 'fc-galleria-item';
+            tessera.innerHTML = iconaGalleriaSvg + '<span>' + voce.nome + '</span>';
+            tessera.addEventListener('click', function () { mostraModelloOcchiali(indice); });
+            galleriaOcchiali.appendChild(tessera);
+        });
+
+        function mostraModelloOcchiali(indice) {
+            indiceOcchialiAttuale = ((indice % collezioneOcchiali.length) + collezioneOcchiali.length) % collezioneOcchiali.length;
+            const voce = collezioneOcchiali[indiceOcchialiAttuale];
+            selettoreOcchiali.value = indiceOcchialiAttuale;
+            if (nomeValoreSpan) {
+                nomeValoreSpan.textContent = voce.nome;
+            }
+            document.querySelectorAll('.fc-galleria-item').forEach(function (el, i) {
+                el.classList.toggle('selected', i === indiceOcchialiAttuale);
+            });
+            selezionaModelloOcchiali(voce.file);
+        }
+
+        selettoreOcchiali.addEventListener('change', function () {
+            mostraModelloOcchiali(parseInt(selettoreOcchiali.value, 10));
+        });
+        btnOcchialiPrecedente.addEventListener('click', function () {
+            mostraModelloOcchiali(indiceOcchialiAttuale - 1);
+        });
+        btnOcchialiSuccessivo.addEventListener('click', function () {
+            mostraModelloOcchiali(indiceOcchialiAttuale + 1);
+        });
+
+        // all'avvio si mostra il primo modello della collezione
+        mostraModelloOcchiali(0);
+
+        // colore: montatura e lenti si colorano ciascuna per conto proprio, solo quando si clicca un campione
+        // (fino a quel momento resta il colore reale del modello, non uno dei bottoni)
+        function impostaColoreOcchiali(chiave, colore, nome) {
+            let mesh = (chiave === 'lente' ? lenteMeshes : montaturaMeshes).slice().concat(chiave === 'lente' ? lenteVedute : montaturaVedute);
+            istanzeOverlay.forEach(function (istanza) {
+                mesh = mesh.concat(chiave === 'lente' ? istanza.lenteMeshes : istanza.montaturaMeshes);
+            });
+            mesh.forEach(function (figlio) {
+                figlio.material.color.set(colore);
+            });
+            if (chiave === 'lente') {
+                coloreLenteScelto = colore;
+            } else {
+                coloreMontaturaScelto = colore;
+            }
+            const valoreSpan = document.getElementById('colore-' + chiave + '-valore');
+            if (valoreSpan) {
+                valoreSpan.textContent = nome;
+            }
+            const contenitore = document.querySelector('.campioni[data-parte="' + chiave + '"]');
+            if (contenitore) {
+                contenitore.querySelectorAll('.campione').forEach(function (b) {
+                    b.classList.toggle('selected', b.dataset.color.toLowerCase() === colore.toLowerCase());
+                });
+            }
+        }
+
+        ['montatura', 'lente'].forEach(function (chiave) {
+            const contenitore = document.querySelector('.campioni[data-parte="' + chiave + '"]');
+            if (!contenitore) {
+                return;
+            }
+            contenitore.querySelectorAll('.campione').forEach(function (bottone) {
+                bottone.addEventListener('click', function () {
+                    impostaColoreOcchiali(chiave, bottone.dataset.color, bottone.dataset.nome);
+                });
+            });
+        });
+
+        // finitura della montatura: Lucido/Opaco, scoperta con il proprio id per non confondersi
+        // con i bottoni "Finitura" della lampada, che usano le stesse classi
+        const finituraOcchialiValore = document.getElementById('finitura-occhiali-valore');
+        const finitureOcchialiBottoni = document.querySelectorAll('#finiture-occhiali .finitura');
+        finitureOcchialiBottoni.forEach(function (bottone) {
+            bottone.addEventListener('click', function () {
+                finitureOcchialiBottoni.forEach(function (b) { b.classList.remove('selected'); });
+                bottone.classList.add('selected');
+                finituraOcchiali = bottone.dataset.finitura;
+                if (finituraOcchialiValore) {
+                    finituraOcchialiValore.textContent = bottone.textContent;
+                }
+                applicaFinituraMontatura();
+            });
+        });
+
+        // ===== "Prova con la fotocamera": una scena 3D a sfondo trasparente per OGNI viso rilevato
+        // (non solo per il primo), ciascuna con il proprio riquadro posizionato sui suoi occhi. =====
+        const visoreProva = document.getElementById('visore-prova');
+        const videoFotocamera = document.getElementById('video-fotocamera');
+        const btnToggleFotocamera = document.getElementById('btn-toggle-fotocamera');
+        const btnScatta = document.getElementById('btn-scatta');
+        const erroreFotocamera = document.getElementById('fotocamera-errore');
+        const controlliOverlay = document.getElementById('controlli-overlay');
+        const overlayScalaSlider = document.getElementById('overlay-scala-slider');
+        const overlayScalaValore = document.getElementById('overlay-scala-valore');
+        const overlayAltezzaSlider = document.getElementById('overlay-altezza-slider');
+        const overlayAltezzaValore = document.getElementById('overlay-altezza-valore');
+        let regolazioneScalaOverlay = 1;
+        let regolazioneAltezzaOverlay = 0;
+        const fotoAnteprima = document.getElementById('foto-anteprima');
+        const condividiRiquadro = document.getElementById('condividi-riquadro');
+        const condividiWhatsapp = document.getElementById('condividi-whatsapp');
+        const condividiInstagram = document.getElementById('condividi-instagram');
+        const condividiTelegram = document.getElementById('condividi-telegram');
+        const condividiAltro = document.getElementById('condividi-altro');
+
+        let fotocameraAttiva = false;
+        let streamFotocamera = null;
+        let fotoCongelata = false;
+        let fotoBlobAttuale = null;
+        let fotoFileAttuale = null;
+
+        // crea una nuova "istanza": un riquadro (canvas) con la sua scena/camera/renderer trasparenti,
+        // pronta per ricevere un modello di occhiali. Ogni viso rilevato dalla fotocamera ne usa una.
+        function creaIstanzaOverlay() {
+            const canvas = document.createElement('canvas');
+            canvas.className = 'overlay-occhiali-canvas';
+            canvas.width = 220;
+            canvas.height = 150;
+            visoreProva.appendChild(canvas);
+
+            const scena = new THREE.Scene();
+            const telecamera = new THREE.PerspectiveCamera(45, 220 / 150, 0.01, 100);
+            const rend = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+            rend.setClearColor(0x000000, 0);
+            // senza questo, su schermi ad alta densità (retina) il riquadro risulta sgranato
+            rend.setPixelRatio(window.devicePixelRatio);
+            rend.setSize(220, 150, false);
+            const pmrem = new THREE.PMREMGenerator(rend);
+            scena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+            scena.add(new THREE.AmbientLight(0xffffff, 0.8));
+            const luce = new THREE.DirectionalLight(0xffffff, 2);
+            luce.position.set(1, 1.5, 2);
+            scena.add(luce);
+
+            return {
+                canvas: canvas,
+                scena: scena,
+                camera: telecamera,
+                renderer: rend,
+                modello: null,
+                montaturaMeshes: [],
+                lenteMeshes: [],
+                presentati: null // stato per l'interpolazione morbida di questa singola persona
+            };
+        }
+
+        // carica (o ricarica) il file scelto dentro una singola istanza, inquadrandolo di fronte
+        // (non con la vista 3/4 del visualizzatore principale), pensato per stare sopra a un viso
+        function caricaOcchialiSuIstanza(istanza, file) {
+            loader.load(encodeURIComponent(file), function (gltf) {
+                if (istanza.modello) {
+                    istanza.scena.remove(istanza.modello);
+                    istanza.modello.traverse(function (figlio) {
+                        if (figlio.isMesh) {
+                            figlio.geometry.dispose();
+                        }
+                    });
+                }
+                const modello = gltf.scene;
+
+                const daRimuovere = [];
+                istanza.montaturaMeshes = [];
+                istanza.lenteMeshes = [];
+                modello.traverse(function (figlio) {
+                    if (!figlio.isMesh) {
+                        return;
+                    }
+                    const categoria = classificaParte(figlio);
+                    if (categoria === 'nascondi') {
+                        daRimuovere.push(figlio);
+                    } else if (categoria === 'lente') {
+                        istanza.lenteMeshes.push(figlio);
+                    } else {
+                        istanza.montaturaMeshes.push(figlio);
+                    }
+                });
+                daRimuovere.forEach(function (figlio) {
+                    figlio.parent.remove(figlio);
+                });
+
+                // applica subito i colori/la finitura già scelti (se nessuno, resta il colore reale)
+                istanza.montaturaMeshes.forEach(function (figlio) { Object.assign(figlio.material, FINITURE_OCCHIALI[finituraOcchiali]); });
+                if (coloreMontaturaScelto) {
+                    istanza.montaturaMeshes.forEach(function (figlio) { figlio.material.color.set(coloreMontaturaScelto); });
+                }
+                if (coloreLenteScelto) {
+                    istanza.lenteMeshes.forEach(function (figlio) { figlio.material.color.set(coloreLenteScelto); });
+                }
+
+                // l'inquadratura si basa SOLO sulle lenti, non su tutto il modello: le stanghette lunghe
+                // spostavano il centro verso il basso/indietro, facendo apparire gli occhiali troppo in
+                // alto e troppo piccoli rispetto agli occhi veri
+                const meshPerInquadratura = istanza.lenteMeshes.length ? istanza.lenteMeshes : [modello];
+                const box = new THREE.Box3();
+                meshPerInquadratura.forEach(function (figlio) { box.expandByObject(figlio); });
+                const centro = box.getCenter(new THREE.Vector3());
+                const larghezzaLenti = Math.max(box.getSize(new THREE.Vector3()).x, 0.001);
+
+                // ricentriamo il modello sull'origine (invece di spostare la camera): così, più sotto,
+                // possiamo farlo ruotare (quando si gira la testa) esattamente intorno al centro delle lenti
+                modello.position.sub(centro);
+                istanza.scena.add(modello);
+                istanza.modello = modello;
+
+                // vista FRONTALE vera (quasi dritta lungo z), non la 3/4 del visualizzatore qui sopra:
+                // quella angolatura, in prospettiva, faceva apparire una lente più vicina/grande dell'altra,
+                // leggendosi come occhiali "storti" anche senza nessuna rotazione applicata
+                const direzioneFrontale = new THREE.Vector3(0, 0.08, 1).normalize();
+                istanza.camera.position.copy(direzioneFrontale).multiplyScalar(larghezzaLenti * 1.6);
+                istanza.camera.up.set(0, 1, 0);
+                istanza.camera.near = larghezzaLenti / 50;
+                istanza.camera.far = larghezzaLenti * 100;
+                istanza.camera.lookAt(0, 0, 0);
+                istanza.camera.updateProjectionMatrix();
+            });
+        }
+
+        // ricarica il modello scelto su tutte le istanze già create (una per ogni persona individuata finora)
+        function ricaricaTutteLeIstanze(file) {
+            istanzeOverlay.forEach(function (istanza) {
+                caricaOcchialiSuIstanza(istanza, file);
+            });
+        }
+
+        // ===== riconoscimento del viso (MediaPipe FaceMesh): individua occhi e testa di OGNI persona
+        // inquadrata, così gli occhiali si adattano da soli alla fisionomia di ciascuno =====
+        let faceMesh = null;
+        let ultimeFacce = []; // un { centroX, centroY, distanza, imbardata } per ogni viso trovato
+
+        function indiciOcchi(punti) {
+            // punti 33 e 263: angoli esterni dell'occhio destro e sinistro nella mappa a 468 punti di FaceMesh
+            return [punti[33], punti[263]];
+        }
+
+        function avviaFaceMesh() {
+            if (faceMesh || typeof FaceMesh === 'undefined') {
+                return;
+            }
+            try {
+                faceMesh = new FaceMesh({
+                    locateFile: function (file) {
+                        return 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/' + file;
+                    }
+                });
+                // fino a 4 persone contemporaneamente
+                faceMesh.setOptions({ maxNumFaces: 4, refineLandmarks: false, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+                faceMesh.onResults(function (risultati) {
+                    if (!risultati.multiFaceLandmarks || !risultati.multiFaceLandmarks.length) {
+                        ultimeFacce = [];
+                        return;
+                    }
+                    const videoW = videoFotocamera.videoWidth;
+                    const videoH = videoFotocamera.videoHeight;
+                    const box = visoreProva.getBoundingClientRect();
+                    if (!videoW || !videoH || !box.width || !box.height) {
+                        return;
+                    }
+                    // il video riempie il riquadro con "object-fit: cover": stesso ritaglio qui, per convertire
+                    // le coordinate normalizzate (0-1) del fotogramma reale in pixel css del riquadro
+                    const scalaVideo = Math.max(box.width / videoW, box.height / videoH);
+                    const offsetX = (box.width - videoW * scalaVideo) / 2;
+                    const offsetY = (box.height - videoH * scalaVideo) / 2;
+
+                    ultimeFacce = risultati.multiFaceLandmarks.map(function (punti) {
+                        // prima calcoliamo tutto nel sistema "grezzo" (non specchiato) del fotogramma della fotocamera
+                        const grezzi = indiciOcchi(punti).map(function (punto) {
+                            return {
+                                x: punto.x * videoW * scalaVideo + offsetX,
+                                y: punto.y * videoH * scalaVideo + offsetY
+                            };
+                        });
+                        const dx = grezzi[1].x - grezzi[0].x;
+                        const dy = grezzi[1].y - grezzi[0].y;
+                        const centroXGrezzo = (grezzi[0].x + grezzi[1].x) / 2;
+                        const centroYGrezzo = (grezzi[0].y + grezzi[1].y) / 2;
+
+                        // imbardata (testa che gira a destra/sinistra), stimata dalla differenza di profondità
+                        // (landmark.z) tra i due occhi: sperimentale, è una stima approssimata, non una misura
+                        // precisa, ma basta per far intravedere l'astina quando si gira la testa
+                        const imbardata = Math.atan2(punti[263].z - punti[33].z, Math.hypot(dx, dy) / Math.max(videoW, videoH) || 1) * 1.4;
+
+                        return {
+                            // il video è specchiato in CSS (effetto selfie): la x si ribalta, la y resta la stessa.
+                            centroX: box.width - centroXGrezzo,
+                            centroY: centroYGrezzo,
+                            distanza: Math.hypot(dx, dy),
+                            imbardata: imbardata
+                        };
+                    });
+                });
+            } catch (errore) {
+                faceMesh = null;
+            }
+        }
+
+        // invia un fotogramma alla volta a FaceMesh, solo mentre la fotocamera è attiva e in diretta
+        // (non mentre si guarda la foto appena scattata)
+        async function cicloFaceMesh() {
+            if (fotocameraAttiva && !fotoCongelata && faceMesh && videoFotocamera.readyState >= 2) {
+                try {
+                    await faceMesh.send({ image: videoFotocamera });
+                } catch (errore) {
+                    // un fotogramma saltato non è un problema: si riprova al prossimo giro
+                }
+            }
+            requestAnimationFrame(cicloFaceMesh);
+        }
+        cicloFaceMesh();
+
+        // ad ogni fotogramma, per OGNI viso trovato, sposta/ridimensiona/ruota il suo paio di occhiali;
+        // se ci sono più istanze che persone (qualcuno è uscito dall'inquadratura) nasconde quelle in più
+        function aggiornaPosizioneOcchiali() {
+            const badgePersone = document.getElementById('badge-persone');
+            if (badgePersone) {
+                if (ultimeFacce.length) {
+                    badgePersone.style.display = 'block';
+                    badgePersone.textContent = ultimeFacce.length + (ultimeFacce.length === 1 ? ' persona' : ' persone');
+                } else {
+                    badgePersone.style.display = 'none';
+                }
+            }
+            ultimeFacce.forEach(function (faccia, indice) {
+                // crea una nuova istanza (riquadro + scena 3D) se è la prima volta che vediamo questa persona
+                if (!istanzeOverlay[indice]) {
+                    const nuovaIstanza = creaIstanzaOverlay();
+                    istanzeOverlay[indice] = nuovaIstanza;
+                    caricaOcchialiSuIstanza(nuovaIstanza, fileOcchialiAttuale || collezioneOcchiali[0].file);
+                }
+                const istanza = istanzeOverlay[indice];
+
+                if (!istanza.presentati) {
+                    // prima volta che si vede questo viso: gli occhiali si agganciano subito, senza inseguimento
+                    istanza.presentati = {
+                        centroX: faccia.centroX,
+                        centroY: faccia.centroY,
+                        distanza: faccia.distanza,
+                        imbardata: faccia.imbardata
+                    };
+                } else {
+                    const morbidezza = 0.35;
+                    istanza.presentati.centroX += (faccia.centroX - istanza.presentati.centroX) * morbidezza;
+                    istanza.presentati.centroY += (faccia.centroY - istanza.presentati.centroY) * morbidezza;
+                    istanza.presentati.distanza += (faccia.distanza - istanza.presentati.distanza) * morbidezza;
+                    istanza.presentati.imbardata += (faccia.imbardata - istanza.presentati.imbardata) * morbidezza;
+                }
+
+                istanza.canvas.style.display = 'block';
+                // l'inquadratura (in caricaOcchialiSuIstanza) è tarata perché le lenti occupino sempre circa
+                // 90 dei 220px del riquadro: moltiplichiamo per la distanza reale tra gli occhi (in pixel
+                // sullo schermo) divisa per quei 90px, così la misura si adatta subito, senza cursori;
+                // lo slider "Dimensione occhiali" aggiusta il risultato a piacimento, in più o in meno
+                const scala = (istanza.presentati.distanza / 90) * regolazioneScalaOverlay;
+                istanza.canvas.style.left = istanza.presentati.centroX + 'px';
+                // lo slider "Altezza occhiali" sposta tutti su/giù di qualche pixel, oltre alla posizione trovata
+                istanza.canvas.style.top = (istanza.presentati.centroY + regolazioneAltezzaOverlay) + 'px';
+                istanza.canvas.style.margin = '-75px 0 0 -110px';
+                istanza.canvas.style.transform = 'scaleX(-1) scale(' + scala + ')';
+
+                // la testa che gira (imbardata) ruota davvero il modello 3D: così, girando la testa,
+                // si intravede l'astina invece di restare sempre e solo la vista frontale piatta
+                if (istanza.modello) {
+                    istanza.modello.rotation.y = istanza.presentati.imbardata;
+                }
+
+                istanza.renderer.render(istanza.scena, istanza.camera);
+            });
+
+            // nasconde (senza distruggerle, per riusarle subito se la persona ritorna in inquadratura)
+            // le istanze in più, cioè le persone che c'erano prima ma non ci sono più in questo fotogramma
+            for (let i = ultimeFacce.length; i < istanzeOverlay.length; i++) {
+                istanzeOverlay[i].canvas.style.display = 'none';
+                istanzeOverlay[i].presentati = null;
+            }
+        }
+
+        // riporta il riquadro allo stato "live": video in diretta, niente foto congelata né icone di condivisione
+        function tornaAllaDiretta() {
+            fotoCongelata = false;
+            fotoAnteprima.style.display = 'none';
+            condividiRiquadro.style.display = 'none';
+            videoFotocamera.style.display = 'block';
+            btnScatta.textContent = 'Scatta foto';
+            controlliOverlay.style.display = 'block';
+            document.getElementById('opzioni-colore').style.display = 'block';
+        }
+
+        // attiva/disattiva la fotocamera frontale, sostituendo il canvas 3D con video + occhiali trasparenti
+        // dentro lo stesso riquadro (stessa sezione, nessun blocco a parte)
+        btnToggleFotocamera.addEventListener('click', async function () {
+            if (fotocameraAttiva) {
+                if (streamFotocamera) {
+                    streamFotocamera.getTracks().forEach(function (traccia) { traccia.stop(); });
+                    streamFotocamera = null;
+                }
+                tornaAllaDiretta();
+                videoFotocamera.style.display = 'none';
+                istanzeOverlay.forEach(function (istanza) {
+                    istanza.canvas.style.display = 'none';
+                    istanza.presentati = null;
+                });
+                btnScatta.style.display = 'none';
+                controlliOverlay.style.display = 'none';
+                visoreProva.querySelector('.visore-segnaposto').style.display = 'block';
+                btnToggleFotocamera.textContent = 'Prova con la fotocamera';
+                fotocameraAttiva = false;
+                ultimeFacce = [];
+                document.getElementById('badge-persone').style.display = 'none';
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                erroreFotocamera.textContent = 'Questo browser non supporta l\'accesso alla fotocamera.';
+                erroreFotocamera.style.display = 'block';
+                return;
+            }
+            try {
+                streamFotocamera = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
+                    audio: false
+                });
+                videoFotocamera.srcObject = streamFotocamera;
+                visoreProva.querySelector('.visore-segnaposto').style.display = 'none';
+                tornaAllaDiretta();
+                btnScatta.style.display = 'block';
+                controlliOverlay.style.display = 'block';
+                erroreFotocamera.style.display = 'none';
+                btnToggleFotocamera.textContent = 'Spegni fotocamera';
+                fotocameraAttiva = true;
+                avviaFaceMesh();
+                if (!faceMesh) {
+                    // lo script di MediaPipe non si è caricato: mostriamo comunque un paio di occhiali,
+                    // centrato e fermo, invece di un riquadro vuoto (riusa lo stesso meccanismo delle
+                    // persone vere, con un'unica "faccia" finta e ferma al centro del riquadro)
+                    erroreFotocamera.textContent = 'Il riconoscimento del viso non si è caricato (serve una connessione a internet attiva): gli occhiali restano centrati, al centro dell\'inquadratura.';
+                    erroreFotocamera.style.display = 'block';
+                    const rettangoloVisore = visoreProva.getBoundingClientRect();
+                    ultimeFacce = [{ centroX: rettangoloVisore.width / 2, centroY: rettangoloVisore.height / 2, distanza: 90, imbardata: 0 }];
+                }
+            } catch (errore) {
+                erroreFotocamera.textContent = 'Non è stato possibile accedere alla fotocamera (' + errore.message + '). Il sito deve essere aperto con http:// o https:// (non da file locale) e serve dare il permesso alla fotocamera.';
+                erroreFotocamera.style.display = 'block';
+            }
+        });
+
+        // "Scatta foto" scatta; se la foto è già congelata, lo stesso bottone ("Nuova foto") torna alla diretta
+        btnScatta.addEventListener('click', function () {
+            if (fotoCongelata) {
+                tornaAllaDiretta();
+                return;
+            }
+            try {
+                const visoreRect = visoreProva.getBoundingClientRect();
+                const risultato = document.createElement('canvas');
+                risultato.width = videoFotocamera.videoWidth || visoreRect.width;
+                risultato.height = videoFotocamera.videoHeight || visoreRect.height;
+                const ctx = risultato.getContext('2d');
+
+                ctx.save();
+                ctx.translate(risultato.width, 0);
+                ctx.scale(-1, 1);
+                ctx.drawImage(videoFotocamera, 0, 0, risultato.width, risultato.height);
+                ctx.restore();
+
+                // dalle coordinate css del visore a quelle, in pixel, del canvas finale: UN SOLO fattore
+                // di scala (non uno per x e uno per y) con lo stesso ritaglio "cover" usato per leggere
+                // gli occhi — due fattori diversi deformavano gli occhiali quando le proporzioni della
+                // fotocamera non coincidevano esattamente con quelle del riquadro a schermo
+                const scalaCover = Math.max(visoreRect.width / risultato.width, visoreRect.height / risultato.height);
+                const offsetCoverX = (visoreRect.width - risultato.width * scalaCover) / 2;
+                const offsetCoverY = (visoreRect.height - risultato.height * scalaCover) / 2;
+                // disegna gli occhiali di OGNI persona attualmente visibile nel riquadro
+                istanzeOverlay.forEach(function (istanza) {
+                    if (istanza.canvas.style.display === 'none') {
+                        return;
+                    }
+                    const overlayRect = istanza.canvas.getBoundingClientRect();
+                    ctx.drawImage(
+                        istanza.canvas,
+                        (overlayRect.left - visoreRect.left - offsetCoverX) / scalaCover,
+                        (overlayRect.top - visoreRect.top - offsetCoverY) / scalaCover,
+                        overlayRect.width / scalaCover,
+                        overlayRect.height / scalaCover
+                    );
+                });
+
+                risultato.toBlob(function (blob) {
+                    if (!blob) {
+                        erroreFotocamera.textContent = 'Non sono riuscito a creare la foto: riprova.';
+                        erroreFotocamera.style.display = 'block';
+                        return;
+                    }
+                    mostraRisultato(blob);
+                }, 'image/png');
+            } catch (errore) {
+                erroreFotocamera.textContent = 'Non sono riuscito a creare la foto (' + errore.message + ').';
+                erroreFotocamera.style.display = 'block';
+            }
+        });
+
+        // la foto resta nello stesso riquadro (non se ne apre un altro): il video si ferma,
+        // al suo posto compare la foto con le icone di condivisione in basso
+        function mostraRisultato(blob) {
+            fotoBlobAttuale = blob;
+            fotoFileAttuale = new File([blob], 'occhiali.png', { type: 'image/png' });
+            fotoAnteprima.src = URL.createObjectURL(blob);
+            fotoCongelata = true;
+            videoFotocamera.style.display = 'none';
+            fotoAnteprima.style.display = 'block';
+            condividiRiquadro.style.display = 'flex';
+            btnScatta.textContent = 'Nuova foto';
+            controlliOverlay.style.display = 'none';
+            document.getElementById('opzioni-colore').style.display = 'none';
+            document.getElementById('badge-persone').style.display = 'none';
+        }
+
+        // condivide (o, se il browser non può allegare la foto direttamente, la scarica) per l'app scelta
+        function condividiFoto(nomeApp) {
+            if (!fotoFileAttuale) {
+                return;
+            }
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [fotoFileAttuale] })) {
+                navigator.share({ files: [fotoFileAttuale], title: 'I miei occhiali', text: 'Guarda come mi stanno questi occhiali!' }).catch(function () {
+                    // l'utente ha semplicemente annullato la condivisione: non è un errore da segnalare
+                });
+                return;
+            }
+            // da computer, in genere, il browser non può allegare la foto direttamente a un'app esterna:
+            // la scarichiamo, così si può allegare a mano
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(fotoBlobAttuale);
+            link.download = 'occhiali.png';
+            link.click();
+            erroreFotocamera.textContent = 'Questo browser non permette di allegare la foto direttamente a ' + nomeApp + ': l\'ho scaricata, puoi allegarla tu da lì.';
+            erroreFotocamera.style.display = 'block';
+        }
+
+        condividiWhatsapp.addEventListener('click', function () { condividiFoto('WhatsApp'); });
+        condividiInstagram.addEventListener('click', function () { condividiFoto('Instagram'); });
+        condividiTelegram.addEventListener('click', function () { condividiFoto('Telegram'); });
+        condividiAltro.addEventListener('click', function () { condividiFoto('questa app'); });
+
+        // dimensione e altezza degli occhiali, regolabili a piacimento oltre all'adattamento automatico
+        overlayScalaSlider.addEventListener('input', function () {
+            const percentuale = parseFloat(overlayScalaSlider.value);
+            regolazioneScalaOverlay = percentuale / 100;
+            overlayScalaValore.textContent = percentuale.toFixed(0) + '%';
+        });
+        overlayAltezzaSlider.addEventListener('input', function () {
+            regolazioneAltezzaOverlay = parseFloat(overlayAltezzaSlider.value);
+            overlayAltezzaValore.textContent = regolazioneAltezzaOverlay.toFixed(0);
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+            // mentre si guarda la foto appena scattata, gli occhiali smettono di inseguire il viso:
+            // restano fermi dov'erano al momento dello scatto, finché non si preme "Nuova foto"
+            if (fotocameraAttiva && !fotoCongelata) {
+                // calcola la posizione di ogni persona e fa il render di ciascuna istanza (una per viso)
+                aggiornaPosizioneOcchiali();
+            }
+        }
+        animate();
+
+        window.addEventListener('resize', function () {
+            const larghezza = visore.clientWidth;
+            const altezza = visore.clientHeight;
+            camera.aspect = larghezza / altezza;
+            camera.updateProjectionMatrix();
+            renderer.setSize(larghezza, altezza);
+        });
+    </script>
+    <script>
+        // effetto "dock" come la barra delle applicazioni dei Mac: gli elementi della testata
+        // si ingrandiscono in base alla vicinanza del cursore, tornando normali quando si allontana
+        (function () {
+            const riga = document.querySelector('.fc-header');
+            const elementi = riga.querySelectorAll('.fc-logo, .fc-nav li, .fc-pillola');
+            elementi.forEach(function (el) { el.style.transition = 'transform 0.15s ease'; el.style.transformOrigin = 'center bottom'; });
+            riga.addEventListener('mousemove', function (evento) {
+                elementi.forEach(function (el) {
+                    const rect = el.getBoundingClientRect();
+                    const centro = rect.left + rect.width / 2;
+                    const distanza = Math.abs(evento.clientX - centro);
+                    const raggio = 150;
+                    const scala = 1 + Math.max(0, (raggio - distanza) / raggio) * 0.35;
+                    el.style.transform = 'scale(' + scala.toFixed(3) + ')';
+                });
+            });
+            riga.addEventListener('mouseleave', function () {
+                elementi.forEach(function (el) { el.style.transform = 'scale(1)'; });
+            });
+        })();
+    </script>
+
+    <script>
+        // testata che si comprime scorrendo, come su apple.com
+        (function () {
+            const fascia = document.getElementById('fascia-header');
+            window.addEventListener('scroll', function () {
+                fascia.classList.toggle('ridotta', window.scrollY > 40);
+            });
+        })();
+
+        // le sezioni appaiono con una dissolvenza quando entrano nello schermo, come nelle pagine prodotto di apple.com
+        (function () {
+            const osservatore = new IntersectionObserver(function (voci) {
+                voci.forEach(function (voce) {
+                    if (voce.isIntersecting) {
+                        voce.target.classList.add('visibile');
+                        osservatore.unobserve(voce.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.fc-reveal').forEach(function (el) { osservatore.observe(el); });
+        })();
+    </script>
+
+</body>
+</html>

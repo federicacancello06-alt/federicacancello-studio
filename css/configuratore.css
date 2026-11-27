@@ -1,0 +1,519 @@
+/* configuratore.css – la sezione "In mostra" con il visualizzatore 3D
+   (si aggiunge a stile_esercizio4.css senza modificarlo) */
+
+.sezione-configuratore {
+    padding-top: 80px;
+}
+
+/* ===== visore 3D (colonna sinistra) ===== */
+/* PASSO 3: il visore */
+.visore {
+    width: 100%;
+    background-color: var(--colore-sfondo-pannello);
+    border-radius: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    min-height: 760px;
+    position: sticky;
+    top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* il canvas creato da Three.js riempie il visore (ci servirà dall'es. 2) */
+.visore canvas {
+    display: block;
+}
+
+/* PASSO 4: la scritta al centro del visore */
+.visore-segnaposto {
+    margin: 0;
+    font-size: 14px;
+    color: var(--colore-segnaposto);
+}
+
+
+/* ===== pannello opzioni (colonna destra) ===== */
+.pannello {
+    padding: 8px 0 32px 0;
+}
+
+.sovratitolo {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 13px;
+    color: var(--colore-testo-attenuato);
+    margin: 0 0 4px 0;
+}
+
+.descrizione {
+    color: var(--colore-testo-attenuato);
+}
+
+.opzione {
+    border-top: solid 1px var(--colore-bordo);
+    padding: 20px 0;
+}
+
+.opzione-titolo {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 10px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.opzione-valore {
+    font-weight: normal;
+    color: var(--colore-testo-attenuato);
+}
+
+/* PASSO 5: i campioni in fila */
+.campioni {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+/* PASSO 6: i campioni diventano cerchi e quello scelto si riconosce */
+.campione {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.campione:hover {
+    transform: scale(1.15);
+}
+
+/* i campioni della sezione occhiali sono leggermente più grandi: colori vivaci, facili da centrare */
+.campioni-occhiali .campione {
+    width: 44px;
+    height: 44px;
+}
+
+/* il colore di ogni campione è impostato via stile inline nell'HTML (attributo style) */
+
+.campione.selected {
+    outline: 2px solid var(--colore-testo);
+    outline-offset: 2px;
+}
+
+
+/* PASSO 7: lo slider del gruppo Misura */
+.misura-slider {
+    width: 100%;
+    margin-top: 14px;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--colore-bordo);
+    outline: none;
+    cursor: pointer;
+}
+
+.misura-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0071e3;
+    border: none;
+    cursor: pointer;
+}
+
+.misura-slider::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0071e3;
+    border: none;
+    cursor: pointer;
+}
+
+.misura-etichette {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--colore-testo-attenuato);
+}
+
+/* i bottoni a cerchio delle composizioni già pronte (Giorno, Tramonto, Notte...),
+   ognuno mostra in anteprima i 3 colori che compone con un conic-gradient */
+.composizioni {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.composizione {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.composizione:hover {
+    transform: scale(1.15);
+}
+
+.composizione.selected {
+    outline: 2px solid var(--colore-testo);
+    outline-offset: 2px;
+}
+
+/* i riquadri per portare la camera su una vista precisa della lampada, due righe da tre */
+.viste {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.vista {
+    padding: 14px 6px;
+    background: var(--colore-sfondo-pannello);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.vista:hover {
+    background-color: var(--colore-hover-sfondo);
+    transform: scale(1.03);
+}
+
+.vista.selected {
+    background-color: var(--colore-inverso-sfondo);
+    color: var(--colore-inverso-testo);
+}
+
+/* i due bottoni per confrontare superficie lucida e opaca */
+.finiture {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.finitura {
+    flex: 1;
+    padding: 12px;
+    background: var(--colore-sfondo-pannello);
+    border: 1px solid transparent;
+    border-radius: 980px;
+    font: inherit;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.finitura:hover {
+    background-color: var(--colore-hover-sfondo);
+    transform: scale(1.03);
+}
+
+.finitura.selected {
+    background-color: var(--colore-inverso-sfondo);
+    color: var(--colore-inverso-testo);
+}
+
+/* la scheda tecnica: etichetta a sinistra, valore a destra, riga per riga */
+.scheda-tecnica {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 7px 12px;
+    margin: 4px 0 0 0;
+    font-size: 14px;
+}
+
+.scheda-tecnica dt {
+    color: var(--colore-testo-attenuato);
+    margin: 0;
+}
+
+.scheda-tecnica dd {
+    margin: 0;
+    font-weight: bold;
+    text-align: right;
+}
+
+/* ===== nota e bottone ===== */
+.nota {
+    font-size: 14px;
+    color: var(--colore-testo-attenuato);
+    border-top: solid 1px var(--colore-bordo);
+    padding-top: 16px;
+    margin: 0;
+}
+
+.btn-principale {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    background: var(--colore-inverso-sfondo);
+    color: var(--colore-inverso-testo);
+    border: none;
+    border-radius: 980px;
+    padding: 14px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-principale:hover {
+    filter: brightness(0.85);
+}
+
+/* ===== riquadri con le diverse vedute degli occhiali, ognuno con il suo mini visore 3D ===== */
+.riquadro-vista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.visore-mini {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: var(--colore-sfondo-pannello);
+    border-radius: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    position: relative;
+}
+
+.visore-mini canvas {
+    display: block;
+}
+
+.riquadro-vista-titolo {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--colore-testo);
+}
+
+/* ===== selettore della collezione occhiali: un unico controllo stondato (non tre elementi separati)
+   con le due frecce e il nome del modello scelto, per scorrerli in ordine uno alla volta ===== */
+.selettore-occhiali {
+    display: flex;
+    align-items: stretch;
+    background: var(--colore-sfondo-carta);
+    border: 1px solid var(--colore-bordo);
+    border-radius: 980px;
+    overflow: hidden;
+}
+
+.select-occhiali {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 10px;
+    background: transparent;
+    color: var(--colore-testo);
+    border: none;
+    text-align: center;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-freccia {
+    flex-shrink: 0;
+    width: 64px;
+    border: none;
+    border-left: 1px solid var(--colore-bordo);
+    background: transparent;
+    color: var(--colore-testo);
+    font-size: 24px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+#occhiali-precedente {
+    border-left: none;
+    border-right: 1px solid var(--colore-bordo);
+}
+
+.btn-freccia:hover {
+    background: var(--colore-hover-sfondo);
+}
+
+/* ===== "Prova con la fotocamera": stesso riquadro del visualizzatore 3D, qui dentro ci entra
+   il video al posto del canvas, con sopra un riquadro trasparente che mostra solo gli occhiali
+   scelti (nessun sfondo bianco). MediaPipe FaceMesh individua gli occhi nel video e lo script
+   sposta/ruota/ridimensiona questo riquadro ad ogni fotogramma per seguire il viso. ===== */
+#video-fotocamera {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+    /* effetto selfie: mi vedo come in uno specchio, non invertito */
+    transform: scaleX(-1);
+    display: none;
+}
+
+/* una per ogni viso rilevato: create/rimosse dinamicamente dallo script in base a quante persone
+   inquadra la fotocamera in quel momento */
+.overlay-occhiali-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px;
+    height: 150px;
+    margin-top: -75px;
+    margin-left: -110px;
+    /* il centro del riquadro resta fermo sul centro degli occhi anche mentre ruota/si ridimensiona */
+    transform-origin: center center;
+    pointer-events: none;
+    display: none;
+}
+
+/* bottone secondario: per attivare/disattivare la fotocamera senza competere col bottone principale */
+.btn-secondario {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    margin-bottom: 16px;
+    background: transparent;
+    color: var(--colore-testo);
+    border: 1px solid var(--colore-bordo);
+    border-radius: 980px;
+    padding: 14px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-secondario:hover {
+    background: var(--colore-hover-sfondo);
+}
+
+#btn-scatta {
+    margin-bottom: 16px;
+}
+
+/* la foto scattata resta dentro lo stesso riquadro del video/visualizzatore 3D, non si apre altrove */
+.foto-anteprima-riquadro {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+    display: none;
+}
+
+/* i bottoni di condivisione: cerchi piccoli in basso sul riquadro della foto */
+.condividi-riquadro {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 980px;
+    backdrop-filter: blur(6px);
+}
+
+#badge-persone {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    z-index: 2;
+}
+
+.icona-condividi {
+    width: 84px;
+    height: 46px;
+    border-radius: 23px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.icona-condividi:hover {
+    transform: scale(1.08);
+}
+
+/* nere a riposo: il colore dell'app arriva solo al passaggio del mouse */
+.icona-whatsapp,
+.icona-telegram,
+.icona-instagram {
+    background: #000000;
+}
+
+.icona-whatsapp:hover { background: #25D366; }
+.icona-telegram:hover { background: #229ED9; }
+.icona-instagram:hover {
+    background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+/* il pulsante per le altre app: tondo, stessa altezza degli altri */
+.icona-altro {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.icona-altro svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ===== media query del configuratore ===== */
+@media (max-width: 991px) {
+    /* PASSO 8: il visore su tablet e telefono (qui pannello e visore sono impilati, non più affiancati);
+       "relative" (non "static") perché video e riquadro occhiali della fotocamera si posizionano rispetto a questo box */
+    .visore {
+        min-height: 480px;
+        position: relative;
+    }
+}
