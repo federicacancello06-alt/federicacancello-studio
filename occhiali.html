@@ -46,13 +46,13 @@
 
         <div class="fc-griglia-visore fc-reveal row">
             <div class="col-lg-8 col-12">
-                <div id="visore-occhiali" class="visore">
-                    <p class="visore-segnaposto">qui andrà il contenitore 3d</p>
-                </div>
+            <div id="visore-occhiali" class="visore" style="min-height:360px;">
+                <p class="visore-segnaposto">qui andrà il contenitore 3d</p>
+            </div>
             </div>
 
             <div class="col-lg-4 col-12">
-                <div class="pannello">
+            <div class="pannello">
                     <p class="sovratitolo">Modello selezionato</p>
                     <h3 class="font-3" id="occhiali-nome-valore">—</h3>
                     <p class="descrizione">Scegli il colore della montatura e delle lenti.</p>
@@ -89,22 +89,29 @@
                     </div>
                     </div>
 
-                </div>
+            </div>
             </div>
         </div>
 
         <div class="fc-griglia-visore fc-reveal row" style="margin-top:28px;">
-            <div id="visore-spaccato" class="visore col-lg-8 col-12" style="min-height:360px;"></div>
-            <div class="pannello col-lg-4 col-12">
+            <div class="col-lg-8 col-12">
+            <div id="visore-spaccato" class="visore" style="min-height:360px;"></div>
+            </div>
+            <div class="col-lg-4 col-12">
+            <div class="pannello">
                 <p class="sovratitolo">Spaccato</p>
                 <h3>Ogni componente, a parte</h3>
                 <p class="descrizione">Trascina con il mouse per ruotare liberamente: lenti, montatura, stanghette e cerniere si separano e mostrano il proprio nome.</p>
             </div>
+            </div>
         </div>
 
         <div class="fc-griglia-visore fc-reveal row" style="margin-top:28px;">
-            <div id="visore-vedute" class="visore col-lg-8 col-12" style="min-height:360px;"></div>
-            <div class="pannello col-lg-4 col-12">
+            <div class="col-lg-8 col-12">
+            <div id="visore-vedute" class="visore" style="min-height:360px;"></div>
+            </div>
+            <div class="col-lg-4 col-12">
+            <div class="pannello">
                 <div class="opzione" style="border-top:none; padding-top:0;">
                     <h3 class="opzione-titolo">Vedute</h3>
                     <div class="finiture" id="viste-occhiali">
@@ -123,6 +130,7 @@
                     </div>
                 </div>
             </div>
+            </div>
         </div>
     </div>
     </section>
@@ -133,7 +141,8 @@
         <h2>Guarda come ti stanno</h2>
         <p>Attiva la fotocamera e prova dal vivo il modello scelto sopra.</p>
         <div class="fc-griglia-visore row">
-            <div id="visore-prova" class="visore col-lg-8 col-12">
+            <div class="col-lg-8 col-12">
+            <div id="visore-prova" class="visore">
                 <p class="visore-segnaposto">Attiva la fotocamera per iniziare</p>
                 <div id="badge-persone" style="display:none;"></div>
                 <video id="video-fotocamera" autoplay playsinline muted></video>
@@ -147,7 +156,9 @@
                     </button>
                 </div>
             </div>
-            <div class="pannello col-lg-4 col-12">
+            </div>
+            <div class="col-lg-4 col-12">
+            <div class="pannello">
                 <p class="sovratitolo">Fotocamera</p>
                 <h3>Provali in diretta</h3>
                 <p class="descrizione">Gli occhiali si adattano da soli al tuo viso.</p>
@@ -161,6 +172,7 @@
                     <div class="misura-etichette"><span>Più in alto</span><span>Più in basso</span></div>
                 </div>
                 <button type="button" class="btn-principale" id="btn-scatta" style="display:none;">Scatta foto</button>
+            </div>
             </div>
         </div>
     </div>
@@ -197,10 +209,19 @@
 
         const pmremIntro = new THREE.PMREMGenerator(rendererIntro);
         scenaIntro.environment = pmremIntro.fromScene(new RoomEnvironment(), 0.04).texture;
-        scenaIntro.add(new THREE.AmbientLight(0xffffff, 0.7));
-        const luceIntro = new THREE.DirectionalLight(0xffffff, 2.2);
+        scenaIntro.add(new THREE.AmbientLight(0xffffff, 0.9));
+        const luceIntro = new THREE.DirectionalLight(0xffffff, 2.4);
         luceIntro.position.set(2, 3, 3);
         scenaIntro.add(luceIntro);
+        // la montatura è scura: su sfondo nero, senza un controluce che ne disegni i bordi,
+        // sparisce quasi del tutto in certe angolazioni. Due luci di contorno da lati opposti
+        // garantiscono sempre un riflesso visibile, qualunque sia l'orientamento in quel momento
+        const luceContornoA = new THREE.DirectionalLight(0xffffff, 2.6);
+        luceContornoA.position.set(-3, 1, -2);
+        scenaIntro.add(luceContornoA);
+        const luceContornoB = new THREE.DirectionalLight(0xffffff, 1.8);
+        luceContornoB.position.set(0, -2, -3);
+        scenaIntro.add(luceContornoB);
 
         const gruppoIntro = new THREE.Group();
         scenaIntro.add(gruppoIntro);
@@ -312,11 +333,15 @@
         }
         animaIntro();
 
-        window.addEventListener('resize', function () {
-            cameraIntro.aspect = contenitoreIntro.clientWidth / contenitoreIntro.clientHeight;
+        // ResizeObserver invece del solo resize della finestra: tiene il canvas sincronizzato con le
+        // reali dimensioni del contenitore anche quando cambiano per via del layout, non solo della finestra
+        new ResizeObserver(function () {
+            const w = contenitoreIntro.clientWidth, h = contenitoreIntro.clientHeight;
+            if (!w || !h) { return; }
+            cameraIntro.aspect = w / h;
             cameraIntro.updateProjectionMatrix();
-            rendererIntro.setSize(contenitoreIntro.clientWidth, contenitoreIntro.clientHeight);
-        });
+            rendererIntro.setSize(w, h);
+        }).observe(contenitoreIntro);
     </script>
 
     <script type="module">
@@ -351,10 +376,10 @@
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
-        // rotazione automatica lenta e continua, come un prodotto in vetrina; si interrompe
-        // mentre l'utente gira il modello col mouse e riparte quando lo lascia andare
-        controls.autoRotate = true;
-        controls.autoRotateSpeed = 3;
+        // niente rotazione automatica qui: la vetrina che ruota da sola è già l'Atto 1 (l'intro);
+        // questo visualizzatore serve a scegliere i colori, quindi resta fermo su un'inquadratura
+        // leggibile finché non è l'utente a trascinare per guardarlo da un altro lato
+        controls.autoRotate = false;
 
         const luceAmbientale = new THREE.AmbientLight(0xffffff, 0.6);
         scene.add(luceAmbientale);
@@ -539,13 +564,16 @@
         const controlsSpaccato = new OrbitControls(cameraSpaccato, rendererSpaccato.domElement);
         controlsSpaccato.enableDamping = true;
 
+        // direzioni fisse di esplosione (non ricavate dalla geometria): le stanghette si allontanano
+        // soprattutto in profondità, quindi usare la loro sola posizione non basta a renderle visibili
+        // da una camera frontale — qui si decide a priori un layout da "spaccato" leggibile da ogni lato
         const ETICHETTE_SPACCATO = {
-            lente: { testo: 'Lenti', fallback: new THREE.Vector3(0, 0, 1) },
-            bordo: { testo: 'Montatura', fallback: new THREE.Vector3(0, 0, -1) },
-            asta_sinistra: { testo: 'Stanghetta sinistra', fallback: new THREE.Vector3(-1, 0, 0) },
-            asta_destra: { testo: 'Stanghetta destra', fallback: new THREE.Vector3(1, 0, 0) },
-            cerniera_sinistra: { testo: 'Cerniera sinistra', fallback: new THREE.Vector3(-1, 0, 0) },
-            cerniera_destra: { testo: 'Cerniera destra', fallback: new THREE.Vector3(1, 0, 0) }
+            lente: { testo: 'Lenti', direzione: new THREE.Vector3(0, 0, 1), quota: 0.55 },
+            bordo: { testo: 'Montatura', direzione: new THREE.Vector3(0, 0, -1), quota: 0.4 },
+            asta_sinistra: { testo: 'Stanghetta sinistra', direzione: new THREE.Vector3(-1, 0.1, -0.5).normalize(), quota: 1 },
+            asta_destra: { testo: 'Stanghetta destra', direzione: new THREE.Vector3(1, 0.1, -0.5).normalize(), quota: 1 },
+            cerniera_sinistra: { testo: 'Cerniera sinistra', direzione: new THREE.Vector3(-1, -0.15, -0.1).normalize(), quota: 0.45 },
+            cerniera_destra: { testo: 'Cerniera destra', direzione: new THREE.Vector3(1, -0.15, -0.1).normalize(), quota: 0.45 }
         };
 
         new GLTFLoader().load('camilasaraviaruizcorretto.glb', function (gltf) {
@@ -557,6 +585,7 @@
             const dimensioneTotale = Math.max(boxTotale.getSize(new THREE.Vector3()).length(), 0.001);
             modelloSpaccato.position.sub(centroTotale);
 
+            const partiDaEsplodere = [];
             modelloSpaccato.traverse(function (figlio) {
                 if (!figlio.isMesh) {
                     return;
@@ -571,30 +600,44 @@
 
                 figlio.geometry.computeBoundingBox();
                 const centroLocale = figlio.geometry.boundingBox.getCenter(new THREE.Vector3());
-                let direzione = centroLocale.clone();
-                if (direzione.length() < 0.01) {
-                    direzione = info.fallback.clone();
-                }
-                direzione.normalize();
-
-                const distanzaEsplosione = dimensioneTotale * 0.32;
-                const puntoEtichetta = centroLocale.clone().add(direzione.clone().multiplyScalar(dimensioneTotale * 0.08));
-                figlio.position.add(direzione.clone().multiplyScalar(distanzaEsplosione));
+                const distanzaEsplosione = dimensioneTotale * 0.55 * info.quota;
+                const puntoEtichetta = centroLocale.clone().addScaledVector(info.direzione, dimensioneTotale * 0.1);
 
                 const div = document.createElement('div');
                 div.className = 'etichetta-spaccato';
                 div.textContent = info.testo;
+                div.style.opacity = '0';
                 const etichetta = new CSS2DObject(div);
                 etichetta.position.copy(puntoEtichetta);
                 figlio.add(etichetta);
+
+                partiDaEsplodere.push({ mesh: figlio, origine: figlio.position.clone(), direzione: info.direzione, distanza: distanzaEsplosione, etichetta: div });
             });
 
-            cameraSpaccato.position.set(0, 0.08, dimensioneTotale * 2.3);
+            // vista di 3/4, non frontale: con gli occhiali chiusi lo scarto tra i pezzi è soprattutto
+            // in profondità, e da una camera perfettamente frontale risulterebbe invisibile
+            cameraSpaccato.position.set(dimensioneTotale * 1.1, dimensioneTotale * 0.6, dimensioneTotale * 1.9);
             cameraSpaccato.near = dimensioneTotale / 100;
             cameraSpaccato.far = dimensioneTotale * 100;
             cameraSpaccato.updateProjectionMatrix();
             controlsSpaccato.target.set(0, 0, 0);
             controlsSpaccato.update();
+
+            // i componenti si separano gradualmente, non di scatto: le etichette compaiono insieme
+            // al movimento, non solo a esplosione ultimata
+            const inizioEsplosione = performance.now();
+            function animaEsplosione(ora) {
+                const t = Math.min((ora - inizioEsplosione) / 900, 1);
+                const eased = 1 - Math.pow(1 - t, 3);
+                partiDaEsplodere.forEach(function (voce) {
+                    voce.mesh.position.copy(voce.origine).addScaledVector(voce.direzione, voce.distanza * eased);
+                    voce.etichetta.style.opacity = String(eased);
+                });
+                if (t < 1) {
+                    requestAnimationFrame(animaEsplosione);
+                }
+            }
+            requestAnimationFrame(animaEsplosione);
         });
 
         function animaSpaccato() {
@@ -605,12 +648,14 @@
         }
         animaSpaccato();
 
-        window.addEventListener('resize', function () {
-            cameraSpaccato.aspect = visoreSpaccato.clientWidth / visoreSpaccato.clientHeight;
+        new ResizeObserver(function () {
+            const w = visoreSpaccato.clientWidth, h = visoreSpaccato.clientHeight;
+            if (!w || !h) { return; }
+            cameraSpaccato.aspect = w / h;
             cameraSpaccato.updateProjectionMatrix();
-            rendererSpaccato.setSize(visoreSpaccato.clientWidth, visoreSpaccato.clientHeight);
-            labelRendererSpaccato.setSize(visoreSpaccato.clientWidth, visoreSpaccato.clientHeight);
-        });
+            rendererSpaccato.setSize(w, h);
+            labelRendererSpaccato.setSize(w, h);
+        }).observe(visoreSpaccato);
 
         const visoreVedute = document.getElementById('visore-vedute');
         const sceneVedute = new THREE.Scene();
@@ -760,11 +805,13 @@
         }
         animateVedute();
 
-        window.addEventListener('resize', function () {
-            cameraVedute.aspect = visoreVedute.clientWidth / visoreVedute.clientHeight;
+        new ResizeObserver(function () {
+            const w = visoreVedute.clientWidth, h = visoreVedute.clientHeight;
+            if (!w || !h) { return; }
+            cameraVedute.aspect = w / h;
             cameraVedute.updateProjectionMatrix();
-            rendererVedute.setSize(visoreVedute.clientWidth, visoreVedute.clientHeight);
-        });
+            rendererVedute.setSize(w, h);
+        }).observe(visoreVedute);
 
         // sceglie un modello della collezione: azzera i colori (prima che il visualizzatore principale
         // e le anteprime per la fotocamera partano a caricare, così nessuno parte con un colore "vecchio")
@@ -1362,13 +1409,13 @@
         }
         animate();
 
-        window.addEventListener('resize', function () {
-            const larghezza = visore.clientWidth;
-            const altezza = visore.clientHeight;
+        new ResizeObserver(function () {
+            const larghezza = visore.clientWidth, altezza = visore.clientHeight;
+            if (!larghezza || !altezza) { return; }
             camera.aspect = larghezza / altezza;
             camera.updateProjectionMatrix();
             renderer.setSize(larghezza, altezza);
-        });
+        }).observe(visore);
     </script>
     <script>
         // effetto "dock" come la barra delle applicazioni dei Mac: gli elementi della testata
